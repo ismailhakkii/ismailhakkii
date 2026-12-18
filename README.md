@@ -24,38 +24,53 @@
 
 ```dart
 final captain = Developer(
-  name:      'İsmail Hakkı Kemikli',
-  ship:      'Night Coder',
-  sailsWith: ['Flutter', 'Dart', 'Python', 'AI Tools', 'Next.js', 'ASP.NET'],
-  nowLearning: 'game dev with Godot ⚔️',
-  bestHours: '00:00 – 04:00',
-  sideQuest: 'chess ♟️',
+  name:       'İsmail Hakkı Kemikli',
+  ship:       'Night Coder',
+  crew:       'CodeBros',
+  sailsWith:  ['Flutter', 'Dart', 'Python', 'TypeScript', 'Next.js', 'AI Tools'],
+  shipped:    ['15+ games', '10+ business websites', 'Enler 🏆'],
+  obsessions: ['game dev', 'cryptography', 'machine learning'],
+  bestHours:  '00:00 – 04:00',
+  sideQuest:  'chess ♟️',
 );
 ```
 
-I build mobile apps with **Flutter**, play with data and **machine learning** in **Python**, and lately I've been making a **game in Godot**.
-I code best when the rest of the world is asleep. If you have a wild idea worth sailing toward, send a signal 📡
+I build **mobile apps and games with Flutter**, **websites with Next.js** for real businesses, and play with **machine learning** and **ciphers** in **Python**.
+I code best when the rest of the world is asleep. Got an idea worth sailing toward? Send a signal 📡
 
 ---
 
-### 🗺️ Quest Log
+### 🏆 Flagship · [Enler](https://github.com/ismailhakkii/Enler)
 
-| | Quest | What's inside | Status |
-|:-:|---|---|:-:|
-| ⚔️ | **kozdepide** | My first game, built in Godot | 🟡 *in progress* |
-| 🧬 | [**Predicting-Biological-Age-From-Stool-Microbes**](https://github.com/ismailhakkii/Predicting-Biological-Age-From-Stool-Microbes) | Predicting biological age from gut microbiome data with ML · Python | ✅ |
-| 🔐 | [**private_vault_calculator**](https://github.com/ismailhakkii/private_vault_calculator) | A calculator on the outside, a private vault on the inside · Flutter | ✅ |
-| 🧪 | [**rick_and_morty**](https://github.com/ismailhakkii/rick_and_morty) | The Rick & Morty universe as a Flutter app | ✅ |
-| 🧱 | [**tetris**](https://github.com/ismailhakkii/tetris) | Classic Tetris, written from scratch | ✅ |
-| 🛒 | [**shopping_list**](https://github.com/ismailhakkii/shopping_list) | A simple, clean shopping list app | ✅ |
+> **How well do you know your friends?** Fill in your favorites, share a quiz link, and let friends guess them — the leaderboard shows who knows you best.
+
+<p>
+  <img src="https://img.shields.io/badge/Flutter-mobile%20app-54c5f8?style=flat-square&labelColor=071526" />
+  <img src="https://img.shields.io/badge/Next.js%2015-web%20quiz-f8fafc?style=flat-square&labelColor=071526" />
+  <img src="https://img.shields.io/badge/Supabase-backend-3ecf8e?style=flat-square&labelColor=071526" />
+  <img src="https://img.shields.io/badge/Gemini%20AI-wrong%20answers-f472b6?style=flat-square&labelColor=071526" />
+</p>
+
+---
+
+### 🗺️ Sea Chart
+
+| Island | What I've built there |
+|---|---|
+| 🎮 **Game Island**<br/><sub>15+ games</sub> | [tetris](https://github.com/ismailhakkii/tetris) · [bubble_shoot](https://github.com/ismailhakkii/bubble_shoot) · [sivas_strategy_game](https://github.com/ismailhakkii/sivas_strategy_game) · [xox_game](https://github.com/ismailhakkii/xox_game) (vs. computer) · [imdb_film_guess](https://github.com/ismailhakkii/imdb_film_guess) · [bayrak_oyunu](https://github.com/ismailhakkii/bayrak_oyunu) · [kostebek_vurmaca](https://github.com/ismailhakkii/kostebek_vurmaca) · [karar_carki](https://github.com/ismailhakkii/karar_carki) · [MovidleGame](https://github.com/ismailhakkii/MovidleGame)<br/><sub>Now building: a Flame + BLoC mini-game platform and a Godot game 🤫</sub> |
+| 🌐 **Web Harbor**<br/><sub>10+ business sites</sub> | Websites for cafés, shops, a local newspaper and craft workshops with **Next.js + TypeScript** at [CodeBros](https://codebrostech.com) · [playstion-kafe-websitesi](https://github.com/ismailhakkii/playstion-kafe-websitesi) · [evos-smart-home](https://github.com/ismailhakkii/evos-smart-home) |
+| 🔐 **Cipher Island** | [polybius_dfs_pixeshift](https://github.com/ismailhakkii/polybius_dfs_pixeshift) · [CircleCrypto](https://github.com/ismailhakkii/CircleCrypto) · [Huffman_Agaci_Sifreleme](https://github.com/ismailhakkii/Huffman_Agaci_Sifreleme) · [Luhn-Algorithm](https://github.com/ismailhakkii/Luhn-Algorithm) · [digital_vault](https://github.com/ismailhakkii/digital_vault) · [private_vault_calculator](https://github.com/ismailhakkii/private_vault_calculator) |
+| 🧠 **ML Island** | [Predicting-Biological-Age-From-Stool-Microbes](https://github.com/ismailhakkii/Predicting-Biological-Age-From-Stool-Microbes) · [telaffuz_analizi](https://github.com/ismailhakkii/telaffuz_analizi) (AI-powered Turkish pronunciation analysis) · [Recommendation-system](https://github.com/ismailhakkii/Recommendation-system) · [Farm_Ads_Classification](https://github.com/ismailhakkii/Farm_Ads_Classification) · [Communities-and-Crime](https://github.com/ismailhakkii/Communities-and-Crime) |
+| 🤖 **Automation Reef** | [GitHub_Stalker](https://github.com/ismailhakkii/GitHub_Stalker) (who doesn't follow you back) · [file_converter](https://github.com/ismailhakkii/file_converter) · [PasswordGenerator](https://github.com/ismailhakkii/PasswordGenerator) · [python-data-structure-](https://github.com/ismailhakkii/python-data-structure-) |
 
 ---
 
 ### 🎒 Inventory
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=flutter,dart,python,kotlin,androidstudio,firebase&theme=dark" /><br/>
-  <img src="https://skillicons.dev/icons?i=nextjs,dotnet,cs,cpp,godot,git,figma&theme=dark" />
+  <img src="https://skillicons.dev/icons?i=flutter,dart,kotlin,java,androidstudio,firebase,supabase&theme=dark" /><br/>
+  <img src="https://skillicons.dev/icons?i=ts,js,nextjs,react,vite,html,css&theme=dark" /><br/>
+  <img src="https://skillicons.dev/icons?i=python,sklearn,dotnet,cs,godot,git,figma&theme=dark" />
 </p>
 
 ---
@@ -64,7 +79,7 @@ I code best when the rest of the world is asleep. If you have a wild idea worth 
 
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=ismailhakkii&show_icons=true&hide_rank=true&hide_border=true&bg_color=071526&title_color=54c5f8&icon_color=ffd43b&text_color=c9d7ee" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ismailhakkii&layout=compact&hide_border=true&bg_color=071526&title_color=54c5f8&text_color=c9d7ee" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ismailhakkii&layout=compact&langs_count=8&hide=cmake,c%2B%2B,c,swift,objective-c&hide_border=true&bg_color=071526&title_color=54c5f8&text_color=c9d7ee" />
 </p>
 
 ---
