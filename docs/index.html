@@ -46,6 +46,15 @@
   #card li a:hover { background:rgba(255,255,255,.12); }
   #card button { all:unset; cursor:pointer; padding:9px 18px; border-radius:10px; background:var(--accent); color:#071526; font-weight:800; }
 
+  #puzzle .cipher { font:600 17px Consolas,monospace; color:var(--accent); background:rgba(0,0,0,.3); padding:10px; border-radius:10px; margin:4px 0 10px; letter-spacing:1px; }
+  table.poly { margin:0 auto 12px; border-collapse:collapse; font:13px Consolas,monospace; }
+  table.poly th { color:#8fb8ff; padding:3px 7px; } table.poly td { padding:3px 7px; border:1px solid rgba(255,255,255,.12); color:#eaf2ff; }
+  #guess { display:flex; gap:6px; margin-bottom:8px; }
+  #guess input { flex:1; min-width:0; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:rgba(0,0,0,.3); color:#fff; font:14px Consolas,monospace; text-transform:uppercase; }
+  #guess button { padding:9px 12px; border-radius:9px; background:#54c5f8; color:#071526; }
+  #verdict { min-height:20px; font-size:14px; margin-bottom:10px; }
+  #card { max-height:calc(100vh - 40px); overflow-y:auto; overflow-x:hidden; z-index:7; }
+  #puzzle .cipher { word-break:break-word; }
   #bubble { position:fixed; z-index:6; padding:10px 13px; max-width:240px; font-size:14px; line-height:1.4;
     background:#fff; color:#0b1e33; border-radius:14px; transform:translate(-50%,-100%); opacity:0; transition:opacity .2s; pointer-events:none; }
   #bubble::after { content:""; position:absolute; left:50%; bottom:-8px; border:8px solid transparent; border-top-color:#fff; border-bottom:0; transform:translateX(-50%); }
@@ -54,6 +63,7 @@
   #toast.show { opacity:1; }
   #hint { left:50%; bottom:150px; transform:translateX(-50%); padding:9px 16px; font-size:15px; animation:pulse 1.8s infinite; pointer-events:none; }
   @keyframes pulse { 50% { opacity:.55; } }
+  @media (max-width:640px), (max-height:560px) { #chips { display:none; } }
   @media (max-width:640px) { #log { bottom:10px; left:10px; } #brand { top:10px; left:10px; } #controls { top:10px; right:10px; } #hint { bottom:150px; white-space:nowrap; font-size:13px; } }
 </style>
 </head>
@@ -354,32 +364,41 @@
 (() => {
 const GH = 'https://github.com/ismailhakkii/';
 const TECH = [
-  { name:'Flutter', color:'#54c5f8', lane:'B', text:'My main ship. Cross-platform apps from a single codebase.', links:[['rick_and_morty','rick_and_morty'],['private_vault_calculator','private_vault_calculator'],['shopping_list','shopping_list']] },
-  { name:'Dart', color:'#2ad3c6', lane:'A', text:'The language behind every Flutter app I ship — ~39% of my code on GitHub.', links:[['rick_and_morty','rick_and_morty'],['private_vault_calculator','private_vault_calculator']] },
-  { name:'Python', color:'#ffd43b', lane:'B', text:'Data analysis, scripts and machine learning experiments.', links:[['Predicting-Biological-Age-From-Stool-Microbes','Predicting-Biological-Age-From-Stool-Microbes'],['Simple_DataBase','Simple_DataBase']] },
-  { name:'Machine Learning', color:'#34d399', lane:'C', text:'Teaching models to find patterns — like guessing biological age from gut microbes.', links:[['Predicting-Biological-Age-From-Stool-Microbes','Predicting-Biological-Age-From-Stool-Microbes']] },
-  { name:'AI Tools', color:'#f472b6', lane:'C', text:'Building with — and on top of — modern AI tools and models.', links:[] },
-  { name:'Next.js', color:'#f8fafc', lane:'C', text:'The web side of the ship: fast, modern React sites.', links:[] },
+  { name:'Flutter', color:'#54c5f8', lane:'B', text:'My main ship. Mobile apps and 15+ games from a single codebase.', links:[['Enler','Enler'],['ToDo_App','ToDo_App'],['rick_and_morty','rick_and_morty'],['cv_maker','cv_maker']] },
+  { name:'Dart', color:'#2ad3c6', lane:'A', text:'The language behind every Flutter app and game I ship.', links:[['Dart_Cheatsheet','Dart_Cheatsheet'],['Enler','Enler']] },
+  { name:'Game Dev', color:'#ff6b6b', lane:'C', text:'15+ games and counting — puzzles, arcade classics, a strategy game, and a Godot game in the works.', links:[['tetris','tetris'],['bubble_shoot','bubble_shoot'],['sivas_strategy_game','sivas_strategy_game'],['xox_game','xox_game'],['imdb_film_guess','imdb_film_guess'],['MovidleGame','MovidleGame']] },
+  { name:'Flame', color:'#ff9a3c', lane:'A', text:'Flutter’s game engine — powering a mini-game platform I’m building with BLoC and Clean Architecture.', links:[] },
+  { name:'Godot', color:'#5aa9e6', lane:'A', text:'Currently building my first Godot game. It’s a secret 🤫', links:[] },
+  { name:'Next.js', color:'#f8fafc', lane:'C', text:'The web side of the ship: Enler’s web quiz and 10+ websites for real businesses at CodeBros.', links:[['Enler','Enler'],['playstion-kafe-websitesi','playstion-kafe-websitesi']] },
+  { name:'TypeScript', color:'#60a5fa', lane:'B', text:'Typed JavaScript for every website I deliver.', links:[['Enler','Enler'],['aura-v2','aura-v2']] },
+  { name:'React', color:'#61dafb', lane:'B', text:'Components all the way down.', links:[['evos-smart-home','evos-smart-home'],['aura-v2','aura-v2']] },
+  { name:'Supabase', color:'#3ecf8e', lane:'A', text:'Postgres, auth, storage and realtime behind Enler.', links:[['Enler','Enler']] },
+  { name:'Python', color:'#ffd43b', lane:'B', text:'Machine learning, ciphers, scrapers and automation scripts.', links:[['GitHub_Stalker','GitHub_Stalker'],['Predicting-Biological-Age-From-Stool-Microbes','Predicting-Biological-Age-From-Stool-Microbes'],['file_converter','file_converter']] },
+  { name:'Machine Learning', color:'#34d399', lane:'C', text:'Random forests, gradient boosting, recommenders and classifiers.', links:[['Predicting-Biological-Age-From-Stool-Microbes','Predicting-Biological-Age-From-Stool-Microbes'],['Recommendation-system','Recommendation-system'],['Farm_Ads_Classification','Farm_Ads_Classification'],['Communities-and-Crime','Communities-and-Crime']] },
+  { name:'AI Tools', color:'#f472b6', lane:'C', text:'Gemini writes Enler’s tricky wrong answers; AI also grades Turkish pronunciation in another project.', links:[['Enler','Enler'],['telaffuz_analizi','telaffuz_analizi']] },
+  { name:'Cryptography', color:'#facc15', lane:'C', text:'Polybius squares, Huffman trees, Luhn checks and digital vaults. Watch out for bottles 🍾', links:[['polybius_dfs_pixeshift','polybius_dfs_pixeshift'],['CircleCrypto','CircleCrypto'],['Huffman_Agaci_Sifreleme','Huffman_Agaci_Sifreleme'],['Luhn-Algorithm','Luhn-Algorithm'],['digital_vault','digital_vault']] },
   { name:'ASP.NET', color:'#a78bfa', lane:'B', text:'Solid backends and APIs with C# and .NET.', links:[] },
-  { name:'C++', color:'#7fb3e6', lane:'B', text:'Close to the metal — algorithms and performance.', links:[] },
-  { name:'Godot', color:'#5aa9e6', lane:'A', text:'Currently building my first game. Coming soon ⚔️', links:[] },
   { name:'Kotlin', color:'#b190ff', lane:'A', text:'Native Android when Flutter is not enough.', links:[] },
   { name:'Android', color:'#3ddc84', lane:'C', text:'Where most of my apps end up living.', links:[] },
   { name:'Firebase', color:'#ffca28', lane:'A', text:'Auth, database and hosting for my apps.', links:[] },
   { name:'Git', color:'#f1502f', lane:'A', text:'116 repositories and counting.', links:[] },
 ];
+const POLY = 'ABCDEFGHIKLMNOPQRSTUVWXYZ'; // 5x5 Polybius square, I and J share a cell
+const SECRETS = ['NIGHT SHIFT', 'CODE AT NIGHT', 'CHESS AND CODE', 'SAIL ON'];
+const encode = msg => msg.split(' ').map(w => [...w.replace(/J/g, 'I')].map(ch => { const i = POLY.indexOf(ch); return `${Math.floor(i/5)+1}${i%5+1}`; }).join(' ')).join('  /  ');
 const JUNK = [
   ['🥾','An old boot','Not a technology. Probably.'],
   ['🐛','A wild bug','You caught it before it reached production. Nice.'],
   ['🐟','A tiny fish','Released back into the ocean. Try again!'],
   ['☕','A cup of coffee','Still warm. The night shift continues.'],
-  ['🍾','A message in a bottle','"Have you tried turning it off and on again?"'],
 ];
 const LINES = [
   'I write my best code at 3 AM 🌙',
   'Click the water — let’s catch some tech 🎣',
   'Flutter is my favourite catch. Fight me.',
-  'Currently building a game in Godot ⚔️',
+  'Currently building a secret Godot game 🤫',
+  'Fish up a bottle — I hid a cipher in there 🍾',
+  '15+ games shipped. This ocean is the newest one.',
   'Chess, code, repeat ♟️',
   'Fun fact: this whole ocean is an SVG.',
   'Got an idea worth sailing toward? Find me on LinkedIn!',
@@ -521,10 +540,12 @@ function renderLog() {
   $('count').textContent = caught.size; $('total').textContent = TECH.length;
   $('bar').firstElementChild.style.width = (caught.size / TECH.length * 100) + '%';
   $('chips').innerHTML = TECH.map(t => caught.has(t.name)
-    ? `<span class="chip got" style="background:${t.color}">${t.name}</span>` : `<span class="chip">${t.name}</span>`).join('');
+    ? `<span class="chip got" style="background:${t.color}">${t.name}</span>` : `<span class="chip">${t.name}</span>`).join('')
+    + (solved ? '<span class="chip got" style="background:#facc15">🔓 Codebreaker</span>' : '<span class="chip">🍾 ???</span>');
 }
 let cardTimer;
 function showCard(icon, title, text, links) {
+  const old = $('puzzle'); if (old) old.remove();
   $('cardIcon').textContent = icon; $('cardTitle').textContent = title; $('cardText').textContent = text;
   $('cardLinks').innerHTML = (links || []).map(([label, repo]) => `<li><a href="${GH}${repo}" target="_blank" rel="noopener">📦 ${label}</a></li>`).join('');
   $('card').classList.add('show');
@@ -561,7 +582,7 @@ function nearestCrate(x, y, t) {
 function landCatch() {
   const c = fish.crate;
   if (c) {
-    const isNew = !caught.has(c.t.name);
+    const isNew = !caught.has(c.t.name); catches++;
     caught.add(c.t.name); store.set([...caught]);
     renderLog();
     const [cx, cy] = svgToClient(...fish.tipWorld);
@@ -571,10 +592,36 @@ function landCatch() {
     c.el.remove(); c.gone = true; c.hooked = false;
     setTimeout(() => { c.gone = false; c.x = W + 150 + Math.random()*200; c.dx = c.dy = 0; $(P()+'lane'+c.lane).appendChild(c.el); }, 3500);
     if (caught.size === TECH.length && isNew) setTimeout(victory, 900);
+  } else if (fish.junk && (bottleDue() || Math.random() < .3) && !solved) {
+    showBottle();
   } else if (fish.junk) {
     const j = JUNK[Math.floor(Math.random()*JUNK.length)];
     toast(`${j[0]} ${j[1]} — ${j[2]}`);
   } else toast('🌊 Nothing bit… aim closer to a crate!');
+}
+let solved = false, catches = 0, secret = '';
+try { solved = localStorage.getItem('nightcoder.codebreaker') === '1'; } catch {}
+const bottleDue = () => catches >= 3 && !solved;
+function showBottle() {
+  secret = SECRETS[Math.floor(Math.random()*SECRETS.length)];
+  let grid = '<table class="poly"><tr><th></th>' + [1,2,3,4,5].map(n => `<th>${n}</th>`).join('') + '</tr>';
+  for (let r = 0; r < 5; r++) grid += `<tr><th>${r+1}</th>` + [...POLY.slice(r*5, r*5+5)].map(c => `<td>${c === 'I' ? 'I/J' : c}</td>`).join('') + '</tr>';
+  grid += '</table>';
+  showCard('🍾', 'A message in a bottle!', 'It’s written in a Polybius square: each pair of digits is row + column. Decode it to become a Codebreaker.', [['polybius_dfs_pixeshift', 'polybius_dfs_pixeshift']]);
+  $('cardText').insertAdjacentHTML('afterend', `<div id="puzzle"><div class="cipher">${encode(secret)}</div>${grid}
+    <form id="guess"><input id="answer" autocomplete="off" placeholder="Your answer…" aria-label="Decoded message"><button type="submit">Decode</button></form>
+    <div id="verdict"></div></div>`);
+  $('guess').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = $('answer').value.toUpperCase().replace(/J/g, 'I').replace(/[^A-Z]/g, '');
+    if (val === secret.replace(/J/g, 'I').replace(/ /g, '')) {
+      solved = true; try { localStorage.setItem('nightcoder.codebreaker', '1'); } catch {}
+      $('verdict').textContent = '🔓 Correct! You earned the Codebreaker badge.';
+      renderLog(); blip(990, .2); setTimeout(() => blip(1480, .25), 140);
+      const r = $('card').getBoundingClientRect(); burst(r.left + r.width/2, r.top + 40, ['#facc15', '#ffffff', '#54c5f8'], 50, 8);
+    } else { $('verdict').textContent = '🔒 Not quite — check row first, then column.'; blip(200, .15); }
+  });
+  setTimeout(() => $('answer') && $('answer').focus(), 50);
 }
 function victory() {
   hideCard();
