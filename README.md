@@ -1,11 +1,21 @@
 <div align="center">
-  <img src="./assets/ocean.svg" width="100%" alt="A small ship sailing a night ocean: İsmail is on deck with a laptop while Flutter, Python, AI Tools, Next.js, ASP.NET and more float by on the waves" />
+  <a href="https://ismailhakkii.github.io/ismailhakkii/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/ocean-night.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/ocean-day.svg">
+      <img src="./assets/ocean-night.svg" width="100%" alt="İsmail sits on the bow of his ship, fishing technologies like Flutter, Python, AI Tools and Next.js out of the ocean" />
+    </picture>
+  </a>
 </div>
+
+<p align="center">
+  <a href="https://ismailhakkii.github.io/ismailhakkii/"><img src="https://img.shields.io/badge/🎣%20Play-Fish%20for%20my%20tech%20stack-ffd27a?style=for-the-badge&labelColor=071526" /></a>
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/CLASS-Flutter%20Mage-54c5f8?style=for-the-badge&labelColor=071526" />
   <img src="https://img.shields.io/badge/SIDE%20CLASS-AI%20Explorer-f472b6?style=for-the-badge&labelColor=071526" />
-  <img src="https://img.shields.io/badge/SHIFT-Night%20Only%20🌙-ffd27a?style=for-the-badge&labelColor=071526" />
+  <img src="https://img.shields.io/badge/SHIFT-Night%20Owl-ffd27a?style=for-the-badge&labelColor=071526" />
 </p>
 
 ---
